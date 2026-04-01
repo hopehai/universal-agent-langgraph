@@ -1,0 +1,9 @@
+{
+  "category_descriptions": {
+    "code": "Code-related tasks like coding, debugging, refactoring, algorithms, and programming analysis.",
+    "file": "File operations like read/write/search/list files and directories.",
+    "web": "Web tasks like search, fetch URLs, read pages, links, and online news lookup.",
+    "task": "Task management like todo creation, scheduling, reminders, and progress updates.",
+    "general": "Requests that do not clearly match the above categories."
+  }
+}

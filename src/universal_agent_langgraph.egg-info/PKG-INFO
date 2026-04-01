@@ -1,0 +1,115 @@
+Metadata-Version: 2.4
+Name: universal-agent-langgraph
+Version: 0.1.0
+Summary: A universal agent framework using LangGraph architecture inspired by Claude Code
+Author-email: Developer <developer@example.com>
+License: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: langgraph>=0.1.0
+Requires-Dist: langchain-core>=0.1.0
+Requires-Dist: langchain-openai>=0.1.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: click>=8.0.0
+Requires-Dist: tiktoken>=0.7.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: requests>=2.30.0
+Requires-Dist: beautifulsoup4>=4.12.0
+Requires-Dist: jinja2>=3.0.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: black>=24.0.0
+Requires-Dist: astor>=0.8.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21.0; extra == "dev"
+Requires-Dist: mypy>=1.0.0; extra == "dev"
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+Requires-Dist: pre-commit>=3.0.0; extra == "dev"
+
+# Universal Agent - LangGraph Version
+
+A modern universal agent framework built with LangGraph architecture, inspired by Claude Code design principles.
+
+## Features
+
+- **LangGraph Architecture**: Stateful agents with complex workflows
+- **Multi-domain Support**: Code, file system, web, system commands
+- **Interactive Mode**: Conversational interface
+- **Tool Integration**: LangChain-compatible tools
+- **State Management**: Rich state management with LangGraph
+- **Modular Design**: Nodes, edges, and states clearly separated
+- **Skills Framework**: Support for custom skill definitions in Markdown
+- **Configurable API**: Support for custom OpenAI API base URL
+
+## Installation
+
+```bash
+uv sync  # Install dependencies
+```
+
+## Configuration
+
+Create a `.env` file with your API configuration:
+
+```
+OPENAI_API_KEY=your-api-key-here
+OPENAI_BASE_URL=https://api.openai.com/v1  # Optional: for custom endpoints
+OPENAI_MODEL=gpt-4-turbo-preview
+```
+
+### API Configuration Options
+
+- `OPENAI_API_KEY`: Your OpenAI API key (required)
+- `OPENAI_BASE_URL`: API endpoint URL (optional, defaults to https://api.openai.com/v1)
+- `OPENAI_MODEL`: Model to use (optional, defaults to gpt-4-turbo-preview)
+- `OPENAI_TEMPERATURE`: Creativity level (optional, defaults to 0.7)
+
+For custom endpoints (like local models or proxies), you can set OPENAI_BASE_URL to:
+- Local inference server: `http://localhost:8080/v1`
+- Proxy endpoint: `https://your-proxy.com/v1`
+- Azure OpenAI: `https://your-resource.openai.azure.com/openai/deployments/your-deployment`
+
+## Usage
+
+```bash
+# Run the universal agent
+uv run python -m src.main
+```
+
+## Skills Framework
+
+The agent supports custom skills defined in Markdown files. Create `.md` files in the `skills/` directory with the following format:
+
+```markdown
+## Skill Name
+Description: What the skill does
+Trigger: pattern|to|match
+Action: call_agent|execute_command|read_file|write_file|run_script
+Parameters:
+  agent: code|file|web|task  # for call_agent action
+  task: "Task description with {{user_input}} placeholders"
+```
+
+Example skill file (`skills/code_skills.md`):
+```markdown
+## Code Analysis Skill
+Description: Analyze Python code files in the current directory
+Trigger: analyze code|examine source files|check python files
+Action: call_agent
+Parameters:
+  agent: code
+  task: "Analyze all Python files in the current directory and provide a summary of their structure"
+```
+
+## Architecture
+
+The framework uses LangGraph with:
+
+- **Nodes**: Individual processing units
+- **Edges**: State transitions between nodes
+- **States**: Persistent state management
+- **Tools**: LangChain-compatible tools
+- **Skills**: Markdown-defined custom behaviors
+- **Sub-agents**: Specialized agents for different domains
